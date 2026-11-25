@@ -738,6 +738,8 @@ label,
 }
 .s-ink .c-thumb--none { background-color: var(--ink-raised); }
 .c-thumb--none::before { content: ""; position: absolute; inset: 0.5rem; border: 1px solid currentColor; opacity: 0.4; }
+.is-style-grid .c-thumb__initial { font-size: 62cqw; }
+.c-bridge .c-thumb__initial { font-size: 50cqw; bottom: -10%; }
 .c-thumb__initial {
   position: absolute;
   left: 8%;
@@ -1069,12 +1071,13 @@ label,
 .c-meta-item:not(:has(.wp-block-post-terms *, .wp-block-post-author-name *)) { display: none; }
 .c-meta-item > * { margin: 0; }
 .c-meta-item + .c-meta-item { margin-top: var(--s5); }
-/* Bands nested one level inside a full-width wrapper (a query, the comments) still run edge to edge. */
-.c-main > .alignfull > .alignfull {
+/* Bands nested in a query keep to the edges; in the comments wrapper they only need the gutter. */
+.c-main > .wp-block-query.alignfull > .alignfull {
   margin-inline: calc(var(--wp--style--root--padding-left, 0px) * -1);
   padding-inline: var(--wp--style--root--padding-left, 0px);
   max-width: none;
 }
+.c-main > .wp-block-comments > .alignfull { padding-inline: var(--wp--style--root--padding-left, 0px); }
 
 /* The page: a title band, then prose beside an empty label column. */
 .c-page-body > .wp-block-post-content { grid-column: 2; }
@@ -1186,3 +1189,14 @@ figure.wp-block-gallery.has-nested-images.is-cropped figure.wp-block-image:not(#
 .wp-block-post-content > .wp-audio-shortcode {
   max-width: min(100%, var(--wp--style--global--content-size));
 }
+
+/* The main landmark stacks its bands with no gap between them; the no-results
+   bands inside a query run edge to edge like the rest. */
+.c-main > * { margin-block: 0; }
+.c-main > .wp-block-query.alignfull > .wp-block-query-no-results { max-width: none; margin: 0; }
+.c-main > .wp-block-query.alignfull > .wp-block-query-no-results > .alignfull {
+  margin-inline: calc(var(--wp--style--root--padding-left, 0px) * -1);
+  padding-inline: var(--wp--style--root--padding-left, 0px);
+  max-width: none;
+}
+.wp-site-blocks > * { margin-block: 0; }

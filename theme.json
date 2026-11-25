@@ -461,8 +461,8 @@
 			"padding": {
 				"top": "0",
 				"bottom": "0",
-				"left": "5%",
-				"right": "5%"
+				"left": "5vw",
+				"right": "5vw"
 			},
 			"blockGap": "var(--wp--preset--spacing--50)"
 		},
