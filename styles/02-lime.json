@@ -1,0 +1,86 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Lime",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "ink",
+					"color": "#12150F",
+					"name": "Ink"
+				},
+				{
+					"slug": "ink-raised",
+					"color": "#1D2118",
+					"name": "Ink raised"
+				},
+				{
+					"slug": "stock-1",
+					"color": "#FAFBF3",
+					"name": "Stock 1"
+				},
+				{
+					"slug": "stock-2",
+					"color": "#F2F4E6",
+					"name": "Stock 2"
+				},
+				{
+					"slug": "stock-3",
+					"color": "#E7EAD6",
+					"name": "Stock 3"
+				},
+				{
+					"slug": "loud",
+					"color": "#D5F23D",
+					"name": "Loud"
+				},
+				{
+					"slug": "loud-lo",
+					"color": "#B9D91F",
+					"name": "Loud low"
+				},
+				{
+					"slug": "on-loud",
+					"color": "#12150F",
+					"name": "On loud"
+				},
+				{
+					"slug": "mute",
+					"color": "#4F5444",
+					"name": "Mute"
+				},
+				{
+					"slug": "mute-on-ink",
+					"color": "#B4BAA3",
+					"name": "Mute on ink"
+				},
+				{
+					"slug": "ember",
+					"color": "#B3260A",
+					"name": "Ember"
+				},
+				{
+					"slug": "ember-on-ink",
+					"color": "#FF9A85",
+					"name": "Ember on ink"
+				},
+				{
+					"slug": "tick",
+					"color": "#0B6B5E",
+					"name": "Tick"
+				},
+				{
+					"slug": "rule-soft",
+					"color": "#D2D7BC",
+					"name": "Rule soft"
+				},
+				{
+					"slug": "trace",
+					"color": "#12150F",
+					"name": "Trace"
+				}
+			]
+		}
+	}
+}

@@ -1,0 +1,86 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Rose",
+	"settings": {
+		"color": {
+			"palette": [
+				{
+					"slug": "ink",
+					"color": "#17130F",
+					"name": "Ink"
+				},
+				{
+					"slug": "ink-raised",
+					"color": "#231D18",
+					"name": "Ink raised"
+				},
+				{
+					"slug": "stock-1",
+					"color": "#FBF8F1",
+					"name": "Stock 1"
+				},
+				{
+					"slug": "stock-2",
+					"color": "#F4EFE4",
+					"name": "Stock 2"
+				},
+				{
+					"slug": "stock-3",
+					"color": "#ECE5D6",
+					"name": "Stock 3"
+				},
+				{
+					"slug": "loud",
+					"color": "#FF5C9E",
+					"name": "Loud"
+				},
+				{
+					"slug": "loud-lo",
+					"color": "#F2488E",
+					"name": "Loud low"
+				},
+				{
+					"slug": "on-loud",
+					"color": "#17130F",
+					"name": "On loud"
+				},
+				{
+					"slug": "mute",
+					"color": "#5A5148",
+					"name": "Mute"
+				},
+				{
+					"slug": "mute-on-ink",
+					"color": "#B9AE9F",
+					"name": "Mute on ink"
+				},
+				{
+					"slug": "ember",
+					"color": "#B3260A",
+					"name": "Ember"
+				},
+				{
+					"slug": "ember-on-ink",
+					"color": "#FF9A85",
+					"name": "Ember on ink"
+				},
+				{
+					"slug": "tick",
+					"color": "#0B6B5E",
+					"name": "Tick"
+				},
+				{
+					"slug": "rule-soft",
+					"color": "#D8CFBD",
+					"name": "Rule soft"
+				},
+				{
+					"slug": "trace",
+					"color": "#17130F",
+					"name": "Trace"
+				}
+			]
+		}
+	}
+}
