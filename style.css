@@ -1215,3 +1215,4 @@ figure.wp-block-gallery.has-nested-images.is-cropped figure.wp-block-image:not(#
 .c-nav .is-menu-open .wp-block-navigation-item.has-child { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
 .c-nav .is-menu-open .wp-block-navigation-item.has-child > .wp-block-navigation__submenu-container { grid-column: 1 / -1; }
 .c-nav .is-menu-open .wp-block-navigation__submenu-container .wp-block-navigation-item { display: block; }
+.wp-block-comment-date a { display: inline-flex; align-items: center; min-height: 1.5rem; }
