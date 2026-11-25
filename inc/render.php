@@ -295,7 +295,7 @@ if ( ! function_exists( 'bd324_pliant_cinder_password_form' ) ) :
 		return '<div class="c-gate">'
 			. '<p class="c-label c-gate__lock">' . esc_html__( 'Protected', 'pliant-cinder' ) . '</p>'
 			. '<p>' . esc_html( $message ) . '</p>'
-			. '<form action="' . esc_url( site_url( 'wp-login.php?action=postpass', 'login_post' ) ) . '" class="post-password-form" method="post">'
+			. '<form action="' . esc_url( add_query_arg( 'action', 'postpass', wp_login_url() ) ) . '" class="post-password-form" method="post">'
 			. '<p><label for="' . esc_attr( $id ) . '">' . esc_html__( 'Password', 'pliant-cinder' ) . '</label>' . $field . $error . '</p>'
 			. '<p><input type="submit" name="Submit" value="' . esc_attr__( 'Enter', 'pliant-cinder' ) . '" /></p>'
 			. '</form></div>';
