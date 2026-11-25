@@ -24,14 +24,14 @@
 		</div>
 		<!-- /wp:group -->
 
-		<!-- wp:navigation {"ariaLabel":"<?php esc_attr_e( 'Primary', 'pliant-cinder' ); ?>","overlayMenu":"mobile","overlayBackgroundColor":"ink","overlayTextColor":"stock-2","icon":"menu","className":"c-nav","showSubmenuIcon":true,"openSubmenusOnClick":false,"layout":{"type":"flex","setCascadingProperties":true,"justifyContent":"right"}} -->
+		<!-- wp:navigation {"ariaLabel":"<?php esc_attr_e( 'Primary', 'pliant-cinder' ); ?>","overlayMenu":"mobile","overlayBackgroundColor":"ink","overlayTextColor":"stock-2","icon":"menu","className":"c-nav","showSubmenuIcon":true,"openSubmenusOnClick":false,"layout":{"type":"flex","setCascadingProperties":true,"justifyContent":"left"}} -->
 			<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Journal', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/journal/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-submenu {"label":"<?php esc_attr_e( 'Notes', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/notes/' ) ); ?>","kind":"custom"} -->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( '[Category one]', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/category/category-one/' ) ); ?>","kind":"custom"} /-->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( '[Category two]', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/category/category-two/' ) ); ?>","kind":"custom"} /-->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( '[Category three]', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/category/category-three/' ) ); ?>","kind":"custom"} /-->
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( '[Category four]', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/category/category-four/' ) ); ?>","kind":"custom"} /-->
-				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'All notes', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/notes/' ) ); ?>","kind":"custom"} /-->
+				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'All notes', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/notes/' ) ); ?>","kind":"custom","className":"c-nav-all"} /-->
 			<!-- /wp:navigation-submenu -->
 			<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/about/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Search', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/?s=' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
