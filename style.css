@@ -479,6 +479,10 @@ label,
   color: var(--stock-2);
   counter-reset: sub;
 }
+/* A hover bridge across the margin-top gap, so the pointer can travel from the item to the
+   panel without leaving the item's :hover. */
+.c-nav .wp-block-navigation__submenu-container::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(var(--s3) + 1px); }
+.c-nav .is-menu-open .wp-block-navigation__submenu-container::after { display: none; }
 .c-nav .wp-block-navigation__submenu-container .wp-block-navigation-item { counter-increment: sub; border-top: 1px solid color-mix(in srgb, var(--stock-2) 30%, transparent); }
 .c-nav .wp-block-navigation__submenu-container .wp-block-navigation-item:first-child { border-top: 0; }
 .c-nav .wp-block-navigation__submenu-container .wp-block-navigation-item__content {
