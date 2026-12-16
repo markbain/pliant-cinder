@@ -58,7 +58,7 @@ add_action( 'wp_enqueue_scripts', 'bd324_pliant_cinder_enqueue_styles' );
 if ( ! function_exists( 'bd324_pliant_cinder_editor_style' ) ) :
 	/**
 	 * Enqueues the same two stylesheets in the editors, so what an editor sees
-	 * matches the front end.
+	 * matches the front end. editor.css makes up for the order they load in there.
 	 *
 	 * @since PliantCinder 0.1.0
 	 *
@@ -69,6 +69,7 @@ if ( ! function_exists( 'bd324_pliant_cinder_editor_style' ) ) :
 			array(
 				'assets/css/foundation.css',
 				'style.css',
+				'assets/css/editor.css',
 			)
 		);
 	}
@@ -187,10 +188,9 @@ if ( ! function_exists( 'bd324_pliant_cinder_blog_home_title' ) ) :
 			return $block_content;
 		}
 
-		$posts_page = (int) get_option( 'page_for_posts' );
-		if ( ! $posts_page ) {
-			return $block_content;
-		}
+		// With no posts page this is page two onwards of the latest posts.
+		$posts_page = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_for_posts' ) : 0;
+		$title      = $posts_page ? get_the_title( $posts_page ) : __( 'Latest posts', 'pliant-cinder' );
 
 		$attrs   = $block['attrs'] ?? array();
 		$level   = (int) ( $attrs['level'] ?? 1 );
@@ -210,8 +210,13 @@ if ( ! function_exists( 'bd324_pliant_cinder_blog_home_title' ) ) :
 			'<%1$s class="%2$s">%3$s</%1$s>',
 			$tag,
 			esc_attr( implode( ' ', $classes ) ),
-			esc_html( get_the_title( $posts_page ) )
+			esc_html( $title )
 		);
 	}
 endif;
 add_filter( 'render_block_core/query-title', 'bd324_pliant_cinder_blog_home_title', 10, 2 );
+
+require get_parent_theme_file_path( 'inc/block-styles.php' );
+require get_parent_theme_file_path( 'inc/front-page.php' );
+require get_parent_theme_file_path( 'inc/links.php' );
+require get_parent_theme_file_path( 'inc/render.php' );

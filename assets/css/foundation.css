@@ -10,12 +10,37 @@
 @layer reset, base, layout;
 
 :root {
-  --base:        var(--wp--preset--color--base);
-  --contrast:    var(--wp--preset--color--contrast);
-  --placeholder: var(--wp--preset--color--placeholder);
-  --muted:       var(--wp--preset--color--muted);
+  --ink:          var(--wp--preset--color--ink);
+  --ink-raised:   var(--wp--preset--color--ink-raised);
+  --stock-1:      var(--wp--preset--color--stock-1);
+  --stock-2:      var(--wp--preset--color--stock-2);
+  --stock-3:      var(--wp--preset--color--stock-3);
+  --loud:         var(--wp--preset--color--loud);
+  --loud-lo:      var(--wp--preset--color--loud-lo);
+  --on-loud:      var(--wp--preset--color--on-loud);
+  --mute:         var(--wp--preset--color--mute);
+  --mute-on-ink:  var(--wp--preset--color--mute-on-ink);
+  --ember:        var(--wp--preset--color--ember);
+  --ember-on-ink: var(--wp--preset--color--ember-on-ink);
+  --tick:         var(--wp--preset--color--tick);
+  --rule-soft:    var(--wp--preset--color--rule-soft);
+  --trace:        var(--wp--preset--color--trace);
 
-  --gut: var(--wp--custom--gutter);
+  --sans: var(--wp--preset--font-family--inter-tight);
+  --mono: var(--wp--preset--font-family--plex-mono);
+
+  --s1:  var(--wp--preset--spacing--10);
+  --s2:  var(--wp--preset--spacing--20);
+  --s3:  var(--wp--preset--spacing--30);
+  --s4:  var(--wp--preset--spacing--40);
+  --s5:  var(--wp--preset--spacing--50);
+  --s6:  var(--wp--preset--spacing--60);
+  --s7:  var(--wp--preset--spacing--70);
+  --s8:  var(--wp--preset--spacing--80);
+  --s9:  var(--wp--preset--spacing--90);
+  --s10: var(--wp--preset--spacing--100);
+
+  --target: var(--wp--custom--target);
 }
 
 @layer reset {
@@ -36,24 +61,27 @@
 
 @layer base {
   body {
-    background: var(--base);
-    color: var(--contrast);
+    background: var(--stock-1);
+    color: var(--ink);
   }
 
   :where(h1, h2, h3, h4, h5, h6) { text-wrap: balance; }
   :where(p, li) { text-wrap: pretty; }
 
-  a { text-underline-offset: 3px; }
+  a { text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 0.14em; }
 
-  :where(a, button, .wp-block-button__link, input, textarea, select):focus-visible {
-    outline: 2px solid var(--contrast);
+  /* --ring is re-pointed by the ground classes in style.css. */
+  :where(a, button, .wp-block-button__link, input, textarea, select, summary):focus-visible {
+    outline: 2px solid var(--ring, var(--ink));
     outline-offset: 3px;
   }
+  :where(input, textarea, select):focus-visible { outline-offset: 2px; }
 
   .skip-link:focus {
     position: fixed; inset-block-start: 0.5rem; inset-inline-start: 0.5rem;
     width: auto; height: auto; clip-path: none;
-    z-index: 999; background: var(--contrast); color: var(--base); padding: 0.75rem 1rem;
+    z-index: 999; background: var(--ink); color: var(--stock-1); padding: var(--s3) var(--s5);
   }
 }
 
