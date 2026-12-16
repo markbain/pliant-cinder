@@ -34,7 +34,7 @@
 		<!-- wp:group {"className":"c-index__body","layout":{"type":"default"}} -->
 		<div class="wp-block-group c-index__body">
 			<!-- wp:paragraph {"className":"c-lead","fontSize":"lead"} -->
-			<p class="c-lead has-lead-font-size"><?php esc_html_e( 'The list runs on as ruled rows, once the pictures are done.', 'pliant-cinder' ); ?></p>
+			<p class="c-lead has-lead-font-size"><?php esc_html_e( 'Earlier entries are listed here, in case you missed them.', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:query {"queryId":3,"query":{"perPage":5,"postType":"post","inherit":false,"offset":3,"sticky":"exclude"},"layout":{"type":"default"}} -->

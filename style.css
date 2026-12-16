@@ -680,7 +680,9 @@ label,
 .c-hero__foot > div > * { margin: 0; }
 @media (max-width: 63.99rem) { .c-hero__foot > div { grid-column: 5 / -1; } }
 @media (max-width: 47.99rem) { .c-hero__inner { min-height: 26rem; } .c-hero__foot > div { grid-column: 1 / -1; } }
-.c-hero__fx { position: absolute; inset: 0; z-index: 0; margin: 0; pointer-events: none; }
+/* The band's constrained layout caps its children at the content width. The
+   drawing fills the band edge to edge, so the cap comes off here. */
+.c-hero > .c-hero__fx { position: absolute; inset: 0; z-index: 0; width: 100%; max-width: none; margin: 0; pointer-events: none; }
 .c-hero__fx svg { display: block; width: 100%; height: 100%; }
 /* The backdrop's resting state is its base style. Each animation runs once, from
    a start state, and comes to rest well inside 5 seconds. Under reduced motion

@@ -19,7 +19,7 @@
 		<!-- wp:group {"className":"c-footer__top","layout":{"type":"default"}} -->
 		<div class="wp-block-group c-footer__top">
 			<!-- wp:paragraph {"className":"c-footer__statement","fontSize":"heading-1"} -->
-			<p class="c-footer__statement has-heading-1-font-size"><?php esc_html_e( '[Footer statement]', 'pliant-cinder' ); ?></p>
+			<p class="c-footer__statement has-heading-1-font-size"><?php esc_html_e( 'Thank you for reading.', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:navigation {"ariaLabel":"<?php esc_attr_e( 'Footer', 'pliant-cinder' ); ?>","overlayMenu":"never","className":"c-nav-footer","layout":{"type":"flex","orientation":"vertical"}} -->

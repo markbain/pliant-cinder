@@ -11,6 +11,15 @@
  * @since PliantCinder 0.1.0
  */
 
+// The Notes submenu lists the site's own four fullest categories.
+$bd324_pliant_cinder_categories = get_categories(
+	array(
+		'orderby' => 'count',
+		'order'   => 'DESC',
+		'number'  => 4,
+	)
+);
+
 ?>
 <!-- wp:group {"tagName":"header","align":"full","className":"c-header s-stock-1","backgroundColor":"stock-1","layout":{"type":"constrained"}} -->
 <header class="wp-block-group alignfull c-header s-stock-1 has-stock-1-background-color has-background">
@@ -27,10 +36,21 @@
 		<!-- wp:navigation {"ariaLabel":"<?php esc_attr_e( 'Primary', 'pliant-cinder' ); ?>","overlayMenu":"mobile","overlayBackgroundColor":"ink","overlayTextColor":"stock-2","icon":"menu","className":"c-nav","showSubmenuIcon":true,"openSubmenusOnClick":false,"layout":{"type":"flex","setCascadingProperties":true,"justifyContent":"left"}} -->
 			<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Journal', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/journal/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->
 			<!-- wp:navigation-submenu {"label":"<?php esc_attr_e( 'Notes', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/notes/' ) ); ?>","kind":"custom"} -->
-				<!-- wp:navigation-link {"label":"<?php esc_attr_e( '[Category one]', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/category/category-one/' ) ); ?>","kind":"custom"} /-->
-				<!-- wp:navigation-link {"label":"<?php esc_attr_e( '[Category two]', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/category/category-two/' ) ); ?>","kind":"custom"} /-->
-				<!-- wp:navigation-link {"label":"<?php esc_attr_e( '[Category three]', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/category/category-three/' ) ); ?>","kind":"custom"} /-->
-				<!-- wp:navigation-link {"label":"<?php esc_attr_e( '[Category four]', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/category/category-four/' ) ); ?>","kind":"custom"} /-->
+				<?php
+				foreach ( $bd324_pliant_cinder_categories as $bd324_pliant_cinder_category ) {
+					echo get_comment_delimited_block_content( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Block markup; core encodes the attributes and escapes the label and URL on render.
+						'core/navigation-link',
+						array(
+							'label' => $bd324_pliant_cinder_category->name,
+							'type'  => 'category',
+							'id'    => $bd324_pliant_cinder_category->term_id,
+							'url'   => get_category_link( $bd324_pliant_cinder_category ),
+							'kind'  => 'taxonomy',
+						),
+						''
+					);
+				}
+				?>
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'All notes', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/notes/' ) ); ?>","kind":"custom","className":"c-nav-all"} /-->
 			<!-- /wp:navigation-submenu -->
 			<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/about/' ) ); ?>","kind":"custom","isTopLevelLink":true} /-->

@@ -27,7 +27,7 @@
 		<!-- /wp:group -->
 
 		<!-- wp:heading {"level":1,"className":"c-hero__heading","fontSize":"display"} -->
-		<h1 class="wp-block-heading c-hero__heading has-display-font-size"><?php esc_html_e( '[Hero heading]', 'pliant-cinder' ); ?></h1>
+		<h1 class="wp-block-heading c-hero__heading has-display-font-size"><?php esc_html_e( 'Notes worth keeping', 'pliant-cinder' ); ?></h1>
 		<!-- /wp:heading -->
 
 		<!-- wp:group {"className":"c-hero__foot","layout":{"type":"default"}} -->
@@ -35,7 +35,7 @@
 			<!-- wp:group {"layout":{"type":"default"}} -->
 			<div class="wp-block-group">
 				<!-- wp:paragraph {"className":"c-lead","fontSize":"lead"} -->
-				<p class="c-lead has-lead-font-size"><?php esc_html_e( 'A short lead paragraph sits here, two or three lines long, set a step above body size.', 'pliant-cinder' ); ?></p>
+				<p class="c-lead has-lead-font-size"><?php esc_html_e( 'This is a journal of things worked out and written down. Start with the newest entry, or go back to the beginning.', 'pliant-cinder' ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:buttons -->

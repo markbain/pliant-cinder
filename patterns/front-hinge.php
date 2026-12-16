@@ -22,7 +22,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"c-label"} -->
-			<p class="c-label"><?php esc_html_e( '[HINGE LABEL]', 'pliant-cinder' ); ?></p>
+			<p class="c-label"><?php esc_html_e( 'In short', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->
@@ -31,7 +31,7 @@
 		<div class="wp-block-group c-index__body">
 			<!-- wp:pullquote {"className":"c-hinge"} -->
 			<figure class="wp-block-pullquote c-hinge"><blockquote>
-				<p><?php esc_html_e( '[Pull quote: one sentence worth keeping.]', 'pliant-cinder' ); ?></p><cite><?php esc_html_e( '[SOURCE OR ATTRIBUTION]', 'pliant-cinder' ); ?></cite>
+				<p><?php esc_html_e( 'Write it down while the details are still fresh.', 'pliant-cinder' ); ?></p><cite><?php esc_html_e( 'A note to self', 'pliant-cinder' ); ?></cite>
 			</blockquote></figure>
 			<!-- /wp:pullquote -->
 		</div>

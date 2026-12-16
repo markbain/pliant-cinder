@@ -34,7 +34,7 @@
 		<!-- wp:group {"className":"c-index__body","layout":{"type":"default"}} -->
 		<div class="wp-block-group c-index__body">
 			<!-- wp:paragraph {"className":"c-lead","fontSize":"lead"} -->
-			<p class="c-lead has-lead-font-size"><?php esc_html_e( 'A lead sentence introduces the group, set a step above body size.', 'pliant-cinder' ); ?></p>
+			<p class="c-lead has-lead-font-size"><?php esc_html_e( 'This is where new entries appear first.', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 
 			<!-- wp:query {"queryId":2,"query":{"perPage":3,"postType":"post","inherit":false,"sticky":"exclude"},"layout":{"type":"default"}} -->
