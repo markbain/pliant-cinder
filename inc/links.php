@@ -40,3 +40,27 @@ if ( ! function_exists( 'bd324_pliant_cinder_page_url' ) ) :
 		return $page && 'publish' === $page->post_status ? (string) get_permalink( $page ) : '';
 	}
 endif;
+
+if ( ! function_exists( 'bd324_pliant_cinder_older_url' ) ) :
+	/**
+	 * Where a reader goes for more than the front page shows: the posts page,
+	 * or page two of the latest posts on a site without one.
+	 *
+	 * @since PliantCinder 0.1.0
+	 *
+	 * @return string Empty when the front page already shows every post.
+	 */
+	function bd324_pliant_cinder_older_url() {
+		$posts_url = bd324_pliant_cinder_posts_url();
+		if ( $posts_url || 'posts' !== get_option( 'show_on_front' ) ) {
+			return $posts_url;
+		}
+		if ( (int) wp_count_posts()->publish <= bd324_pliant_cinder_front_page_length() ) {
+			return '';
+		}
+		global $wp_rewrite;
+		return $wp_rewrite->using_permalinks()
+			? home_url( user_trailingslashit( $wp_rewrite->pagination_base . '/2', 'paged' ) )
+			: add_query_arg( 'paged', 2, home_url( '/' ) );
+	}
+endif;

@@ -32,7 +32,7 @@
 			<!-- wp:query-title {"type":"archive","level":1} /-->
 
 			<!-- wp:paragraph {"className":"c-lead","fontSize":"lead"} -->
-			<p class="c-lead has-lead-font-size"><?php esc_html_e( 'A lead paragraph describes the journal in a sentence or two, in the content voice.', 'pliant-cinder' ); ?></p>
+			<p class="c-lead has-lead-font-size"><?php esc_html_e( 'This is a journal of things worked out and written down.', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

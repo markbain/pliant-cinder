@@ -22,6 +22,12 @@ Every pattern is built from blocks. No sample posts or photographs are included.
 
 Named after the Culture ship *Hidden Income* in Iain M. Banks's *Surface Detail*.
 
+== Front page ==
+
+The designed front page shows when Settings > Reading is set to your latest posts. Posts beyond the first eight continue on page two.
+
+To have it alongside a separate posts page, choose a static home page and leave that page empty. A home page with content of its own shows that content instead.
+
 == Fonts ==
 
 Both families are bundled with the theme, so no request goes to a font service. Each is licensed under the SIL Open Font License 1.1, and the licence files sit beside the fonts in assets/fonts. The files are Latin subsets of the upstream fonts.

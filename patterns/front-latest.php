@@ -42,7 +42,7 @@ $bd324_pliant_cinder_posts_url = bd324_pliant_cinder_posts_url();
 			<p class="c-lead has-lead-font-size"><?php esc_html_e( 'This is where new entries appear first.', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 
-			<!-- wp:query {"queryId":2,"query":{"perPage":3,"postType":"post","inherit":false,"sticky":"exclude"},"layout":{"type":"default"}} -->
+			<!-- wp:query {"queryId":2,"query":{"perPage":3,"postType":"post","inherit":false,"sticky":"ignore"},"layout":{"type":"default"}} -->
 			<div class="wp-block-query">
 				<!-- wp:post-template {"className":"is-style-grid","layout":{"type":"default"}} -->
 					<!-- wp:group {"className":"c-post","layout":{"type":"default"}} -->

@@ -10,8 +10,8 @@
  * @since PliantCinder 0.1.0
  */
 
-// With no posts page there is no fuller list to link to: see inc/links.php.
-$bd324_pliant_cinder_posts_url = bd324_pliant_cinder_posts_url();
+// Shown only when there are more posts than the front page lists: see inc/links.php.
+$bd324_pliant_cinder_older_url = bd324_pliant_cinder_older_url();
 
 ?>
 <!-- wp:group {"align":"full","className":"c-band s-ink c-earlier","backgroundColor":"ink","textColor":"stock-2","layout":{"type":"constrained"}} -->
@@ -28,9 +28,9 @@ $bd324_pliant_cinder_posts_url = bd324_pliant_cinder_posts_url();
 			<p class="c-label"><?php esc_html_e( 'Earlier', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 
-			<?php if ( $bd324_pliant_cinder_posts_url ) : ?>
+			<?php if ( $bd324_pliant_cinder_older_url ) : ?>
 			<!-- wp:paragraph {"className":"c-arrow"} -->
-			<p class="c-arrow"><a href="<?php echo esc_url( $bd324_pliant_cinder_posts_url ); ?>"><?php esc_html_e( 'Archive', 'pliant-cinder' ); ?></a></p>
+			<p class="c-arrow"><a href="<?php echo esc_url( $bd324_pliant_cinder_older_url ); ?>"><?php esc_html_e( 'Archive', 'pliant-cinder' ); ?></a></p>
 			<!-- /wp:paragraph -->
 			<?php endif; ?>
 		</div>
@@ -42,7 +42,7 @@ $bd324_pliant_cinder_posts_url = bd324_pliant_cinder_posts_url();
 			<p class="c-lead has-lead-font-size"><?php esc_html_e( 'Earlier entries are listed here, in case you missed them.', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 
-			<!-- wp:query {"queryId":3,"query":{"perPage":5,"postType":"post","inherit":false,"offset":3,"sticky":"exclude"},"layout":{"type":"default"}} -->
+			<!-- wp:query {"queryId":3,"query":{"perPage":5,"postType":"post","inherit":false,"offset":3,"sticky":"ignore"},"layout":{"type":"default"}} -->
 			<div class="wp-block-query">
 				<!-- wp:post-template {"className":"is-style-list","layout":{"type":"default"}} -->
 					<!-- wp:group {"className":"c-post","layout":{"type":"default"}} -->
