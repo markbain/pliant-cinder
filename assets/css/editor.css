@@ -1,0 +1,36 @@
+/*
+ * Editor only, after foundation.css and style.css.
+ *
+ * On the front, style.css loads after WordPress's block spacing and wins a tie.
+ * In the editors it loads before, so every single-class margin below lost to
+ * the default gap. Each rule repeats one from style.css, in the same order,
+ * with :not(html) adding just enough weight to win here: one element, so the
+ * heavier rules in style.css still apply. A new single-class margin there
+ * needs its line here.
+ */
+:not(html):is(.c-label, .c-folio, .c-lead, .c-arrow) { margin: 0; }
+:not(html):is(.c-band > *, .c-index > *) { margin-block: 0; }
+:not(html):is(.c-index__label > *) { margin: 0; }
+:not(html):is(.c-index__body > * + *) { margin-block-start: var(--s5); }
+:not(html):is(.c-rows, .c-error, .c-error-message, .comment-reply-title) { margin: 0; }
+:not(html):is(.c-footer__top > *) { margin-block: 0; }
+:not(html):is(.c-footer__statement) { margin: 0; }
+:not(html):is(.c-wordmark) { margin: var(--s7) 0 var(--s5); }
+:not(html):is(.c-colophon > *, .c-hero__inner > *, .c-thumb, .c-post > *, .is-style-list, .is-style-grid) { margin: 0; }
+:not(html):is(.c-pager) { margin-top: var(--s7); }
+:not(html):is(.c-nores__numeral, .c-nores__body > *, .c-nores__lists > *, .c-notfound__numeral, .c-single-head__meta > *, .c-single-head__row > *) { margin: 0; }
+:not(html):is(.c-comments > * + *) { margin-block-start: var(--s6); }
+:not(html):is(.wp-block-comment-template, .c-comment > *, .c-comment__body > *, .c-comment__head > *, .c-gate > *) { margin: 0; }
+:not(html):is(.wp-block-pullquote) { margin-block: var(--s7); }
+:not(html):is(.wp-block-code, .wp-block-categories, .wp-block-archives, .wp-block-latest-posts, .wp-block-latest-comments, .wp-block-post-comments-count, .wp-block-post-time-to-read, .wp-block-post-comments-link) { margin: 0; }
+:not(html):is(.c-h6) { margin: 0 0 var(--s5); }
+:not(html):is(.c-hero__tag > *, .c-hinge, .c-browse > *, .c-nores__grid > *, .c-meta-item > *, .wp-block-post-featured-image) { margin: 0; }
+:not(html):is(.c-main > *, .wp-site-blocks > *) { margin-block: 0; }
+
+/* The editor wraps the hero drawing in a box of its own, which has to fill the
+   band for the drawing to. */
+.c-hero__fx > .wp-block { height: 100%; }
+
+/* The editable site title sets white-space inline, which broke the cropped
+   wordmark over several lines. "pre" keeps the spaces someone types. */
+.c-wordmark * { white-space: pre !important; }

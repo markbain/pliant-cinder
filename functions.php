@@ -58,7 +58,7 @@ add_action( 'wp_enqueue_scripts', 'bd324_pliant_cinder_enqueue_styles' );
 if ( ! function_exists( 'bd324_pliant_cinder_editor_style' ) ) :
 	/**
 	 * Enqueues the same two stylesheets in the editors, so what an editor sees
-	 * matches the front end.
+	 * matches the front end. editor.css makes up for the order they load in there.
 	 *
 	 * @since PliantCinder 0.1.0
 	 *
@@ -69,6 +69,7 @@ if ( ! function_exists( 'bd324_pliant_cinder_editor_style' ) ) :
 			array(
 				'assets/css/foundation.css',
 				'style.css',
+				'assets/css/editor.css',
 			)
 		);
 	}
