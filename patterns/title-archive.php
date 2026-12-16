@@ -21,8 +21,8 @@
 			<p class="c-folio"><?php esc_html_e( '00', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 
-			<!-- wp:paragraph {"className":"c-label"} -->
-			<p class="c-label"><?php echo esc_html( is_category() ? __( 'Category', 'pliant-cinder' ) : ( is_tag() ? __( 'Tag', 'pliant-cinder' ) : ( is_author() ? __( 'Author', 'pliant-cinder' ) : ( is_date() ? __( 'Date', 'pliant-cinder' ) : __( 'Archive', 'pliant-cinder' ) ) ) ) ); ?></p>
+			<!-- wp:paragraph {"className":"c-label c-archive-label"} -->
+			<p class="c-label c-archive-label"><?php esc_html_e( 'Archive', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

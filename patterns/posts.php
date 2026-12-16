@@ -23,8 +23,8 @@
 				<p class="c-folio"><?php esc_html_e( '01', 'pliant-cinder' ); ?></p>
 				<!-- /wp:paragraph -->
 
-				<!-- wp:paragraph {"className":"c-label"} -->
-				<p class="c-label"><?php echo esc_html( is_search() ? __( 'Results', 'pliant-cinder' ) : ( is_archive() ? __( 'Posts', 'pliant-cinder' ) : __( 'All posts', 'pliant-cinder' ) ) ); ?></p>
+				<!-- wp:paragraph {"className":"c-label c-results__label"} -->
+				<p class="c-label c-results__label"><?php esc_html_e( 'All posts', 'pliant-cinder' ); ?></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->

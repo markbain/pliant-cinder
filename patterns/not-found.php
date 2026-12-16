@@ -32,7 +32,7 @@
 			<!-- wp:group {"className":"c-index__body","layout":{"type":"default"}} -->
 			<div class="wp-block-group c-index__body">
 				<!-- wp:paragraph {"className":"c-notfound__numeral"} -->
-				<p class="c-notfound__numeral" aria-hidden="true"><?php esc_html_e( '404', 'pliant-cinder' ); ?></p>
+				<p class="c-notfound__numeral"><?php esc_html_e( '404', 'pliant-cinder' ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:heading {"level":1} -->

@@ -80,7 +80,8 @@ if ( ! function_exists( 'bd324_pliant_cinder_natural_order' ) ) :
 	/**
 	 * Lists sticky posts in date order on the front page, so each post appears
 	 * once and page two follows on. Core reads the "ignore" setting itself in
-	 * recent versions; this covers the older ones the theme supports.
+	 * recent versions. Before 6.8 it leaves sticky posts out altogether, so
+	 * this puts them back, keeping out only what the block itself excludes.
 	 *
 	 * @since PliantCinder 0.1.0
 	 *
@@ -91,6 +92,10 @@ if ( ! function_exists( 'bd324_pliant_cinder_natural_order' ) ) :
 	function bd324_pliant_cinder_natural_order( $query, $block ) {
 		if ( isset( $block->context['query']['sticky'] ) && 'ignore' === $block->context['query']['sticky'] ) {
 			$query['ignore_sticky_posts'] = 1;
+			if ( ! empty( $query['post__not_in'] ) ) {
+				$excluded              = array_map( 'intval', (array) ( $block->context['query']['exclude'] ?? array() ) );
+				$query['post__not_in'] = array_diff( $query['post__not_in'], array_diff( (array) get_option( 'sticky_posts' ), $excluded ) );
+			}
 		}
 		return $query;
 	}

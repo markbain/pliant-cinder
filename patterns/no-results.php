@@ -10,6 +10,7 @@
  * @since PliantCinder 0.1.0
  */
 
+// On a search the statement and the hint change at render: see inc/render.php.
 ?>
 <!-- wp:group {"align":"full","className":"c-band s-ink","backgroundColor":"ink","textColor":"stock-2","layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull c-band s-ink has-stock-2-color has-ink-background-color has-text-color has-background">
@@ -32,17 +33,17 @@
 			<!-- wp:group {"className":"c-nores__grid","layout":{"type":"default"}} -->
 			<div class="wp-block-group c-nores__grid">
 				<!-- wp:paragraph {"className":"c-nores__numeral"} -->
-				<p class="c-nores__numeral" aria-hidden="true"><?php esc_html_e( '00', 'pliant-cinder' ); ?></p>
+				<p class="c-nores__numeral"><?php esc_html_e( '00', 'pliant-cinder' ); ?></p>
 				<!-- /wp:paragraph -->
 
 				<!-- wp:group {"className":"c-nores__body","layout":{"type":"default"}} -->
 				<div class="wp-block-group c-nores__body">
-					<!-- wp:heading {"level":2,"className":"c-measure-title","fontSize":"heading-1"} -->
-					<h2 class="wp-block-heading c-measure-title has-heading-1-font-size"><?php echo esc_html( is_search() ? sprintf( /* translators: %s: the search words. */ __( 'Nothing matched “%s”.', 'pliant-cinder' ), get_search_query() ) : __( 'No posts here yet.', 'pliant-cinder' ) ); ?></h2>
+					<!-- wp:heading {"level":2,"className":"c-measure-title c-nores__title","fontSize":"heading-1"} -->
+					<h2 class="wp-block-heading c-measure-title c-nores__title has-heading-1-font-size"><?php esc_html_e( 'No posts here yet.', 'pliant-cinder' ); ?></h2>
 					<!-- /wp:heading -->
 
-					<!-- wp:paragraph {"className":"c-lead","fontSize":"lead"} -->
-					<p class="c-lead has-lead-font-size"><?php echo esc_html( is_search() ? __( 'Check the spelling, or try fewer and broader words. Or start from a category below.', 'pliant-cinder' ) : __( 'Nothing has been filed here yet. Try a search, or start from a category below.', 'pliant-cinder' ) ); ?></p>
+					<!-- wp:paragraph {"className":"c-lead c-nores__lead","fontSize":"lead"} -->
+					<p class="c-lead c-nores__lead has-lead-font-size"><?php esc_html_e( 'Nothing has been filed here yet. Try a search, or start from a category below.', 'pliant-cinder' ); ?></p>
 					<!-- /wp:paragraph -->
 
 					<!-- wp:group {"className":"c-measure","layout":{"type":"default"}} -->

@@ -3,8 +3,8 @@
  * Render filters for what blocks cannot express on their own: the typographic
  * tile for a post with no featured image, the numbering offset on page two of a
  * listing, the visible labels on the phone menu, category counts in the
- * dropdown, the hidden footer wordmark, the front page's empty Earlier band and
- * the password gate.
+ * dropdown, the wording of listings, a page's lead, decoration hidden from
+ * assistive technology, bands with nothing to list and the password gate.
  *
  * Each one acts only on a block that carries its role class, so editors' other
  * blocks are untouched.
@@ -170,10 +170,14 @@ if ( ! function_exists( 'bd324_pliant_cinder_result_count' ) ) :
 endif;
 add_filter( 'render_block_core/paragraph', 'bd324_pliant_cinder_result_count', 10, 2 );
 
-if ( ! function_exists( 'bd324_pliant_cinder_wordmark' ) ) :
+if ( ! function_exists( 'bd324_pliant_cinder_listing_text' ) ) :
 	/**
-	 * Hides the footer wordmark from assistive technology. It repeats the site
-	 * title as decoration.
+	 * Fits a listing's fixed lines to the page being read: "Results" on a
+	 * search, "Category" over a category, "Nothing matched …" for a search
+	 * with no results. One pattern serves several templates, and the Site
+	 * Editor saves a pattern's text as it stands, so the pattern holds one
+	 * neutral line and the change is made here. A line the site owner has
+	 * rewritten is left alone.
 	 *
 	 * @since PliantCinder 0.1.0
 	 *
@@ -181,14 +185,115 @@ if ( ! function_exists( 'bd324_pliant_cinder_wordmark' ) ) :
 	 * @param array  $block   The parsed block.
 	 * @return string
 	 */
-	function bd324_pliant_cinder_wordmark( $content, $block ) {
-		if ( ! bd324_pliant_cinder_has_class( $block, 'c-wordmark' ) ) {
+	function bd324_pliant_cinder_listing_text( $content, $block ) {
+		$default = '';
+		$line    = '';
+
+		if ( bd324_pliant_cinder_has_class( $block, 'c-results__label' ) ) {
+			$default = __( 'All posts', 'pliant-cinder' );
+			if ( is_search() ) {
+				$line = __( 'Results', 'pliant-cinder' );
+			} elseif ( is_archive() ) {
+				$line = __( 'Posts', 'pliant-cinder' );
+			}
+		} elseif ( bd324_pliant_cinder_has_class( $block, 'c-archive-label' ) ) {
+			$default = __( 'Archive', 'pliant-cinder' );
+			if ( is_category() ) {
+				$line = __( 'Category', 'pliant-cinder' );
+			} elseif ( is_tag() ) {
+				$line = __( 'Tag', 'pliant-cinder' );
+			} elseif ( is_author() ) {
+				$line = __( 'Author', 'pliant-cinder' );
+			} elseif ( is_date() ) {
+				$line = __( 'Date', 'pliant-cinder' );
+			}
+		} elseif ( is_search() && bd324_pliant_cinder_has_class( $block, 'c-nores__title' ) ) {
+			$default = __( 'No posts here yet.', 'pliant-cinder' );
+			/* translators: %s: the search words. */
+			$line = sprintf( __( 'Nothing matched “%s”.', 'pliant-cinder' ), get_search_query( false ) );
+		} elseif ( is_search() && bd324_pliant_cinder_has_class( $block, 'c-nores__lead' ) ) {
+			$default = __( 'Nothing has been filed here yet. Try a search, or start from a category below.', 'pliant-cinder' );
+			$line    = __( 'Check the spelling, or try fewer and broader words. Or start from a category below.', 'pliant-cinder' );
+		}
+
+		$current = html_entity_decode( trim( wp_strip_all_tags( $content ) ), ENT_QUOTES, 'UTF-8' );
+		if ( '' === $line || $current !== $default ) {
 			return $content;
 		}
-		return (string) preg_replace( '/<(p|h[1-6]|div)\b/', '<$1 aria-hidden="true"', $content, 1 );
+
+		return (string) preg_replace_callback(
+			'#^(\s*<(p|h[1-6])\b[^>]*>).*(</\2>\s*)$#s',
+			function ( $m ) use ( $line ) {
+				return $m[1] . esc_html( $line ) . $m[3];
+			},
+			$content,
+			1
+		);
 	}
 endif;
-add_filter( 'render_block_core/site-title', 'bd324_pliant_cinder_wordmark', 10, 2 );
+add_filter( 'render_block_core/paragraph', 'bd324_pliant_cinder_listing_text', 10, 2 );
+add_filter( 'render_block_core/heading', 'bd324_pliant_cinder_listing_text', 10, 2 );
+
+if ( ! function_exists( 'bd324_pliant_cinder_page_lead' ) ) :
+	/**
+	 * Shows a lead under a page's title only when someone has written one.
+	 * Without an excerpt of its own, core would print the opening of the page,
+	 * which the reader meets again straight below.
+	 *
+	 * @since PliantCinder 0.1.0
+	 *
+	 * @param string   $content  The rendered block.
+	 * @param array    $block    The parsed block.
+	 * @param WP_Block $instance The block instance.
+	 * @return string
+	 */
+	function bd324_pliant_cinder_page_lead( $content, $block, $instance = null ) {
+		if ( ! bd324_pliant_cinder_has_class( $block, 'c-lead' ) ) {
+			return $content;
+		}
+		$post_id = $instance && isset( $instance->context['postId'] ) ? (int) $instance->context['postId'] : get_the_ID();
+		return has_excerpt( $post_id ) ? $content : '';
+	}
+endif;
+add_filter( 'render_block_core/post-excerpt', 'bd324_pliant_cinder_page_lead', 10, 3 );
+
+if ( ! function_exists( 'bd324_pliant_cinder_page_excerpts' ) ) :
+	/**
+	 * Gives pages the Excerpt field, where that lead is written.
+	 *
+	 * @since PliantCinder 0.1.0
+	 *
+	 * @return void
+	 */
+	function bd324_pliant_cinder_page_excerpts() {
+		add_post_type_support( 'page', 'excerpt' );
+	}
+endif;
+add_action( 'init', 'bd324_pliant_cinder_page_excerpts' );
+
+if ( ! function_exists( 'bd324_pliant_cinder_decorative' ) ) :
+	/**
+	 * Hides decoration from assistive technology: the footer wordmark, which
+	 * repeats the site title, and the large numerals on the 404 and no-results
+	 * bands. Done here because the blocks cannot store the attribute.
+	 *
+	 * @since PliantCinder 0.1.0
+	 *
+	 * @param string $content The rendered block.
+	 * @param array  $block   The parsed block.
+	 * @return string
+	 */
+	function bd324_pliant_cinder_decorative( $content, $block ) {
+		foreach ( array( 'c-wordmark', 'c-notfound__numeral', 'c-nores__numeral' ) as $class ) {
+			if ( bd324_pliant_cinder_has_class( $block, $class ) ) {
+				return (string) preg_replace( '/<(p|h[1-6]|div)\b/', '<$1 aria-hidden="true"', $content, 1 );
+			}
+		}
+		return $content;
+	}
+endif;
+add_filter( 'render_block_core/site-title', 'bd324_pliant_cinder_decorative', 10, 2 );
+add_filter( 'render_block_core/paragraph', 'bd324_pliant_cinder_decorative', 10, 2 );
 
 if ( ! function_exists( 'bd324_pliant_cinder_nav_labels' ) ) :
 	/**
@@ -279,7 +384,9 @@ if ( ! function_exists( 'bd324_pliant_cinder_password_form' ) ) :
 	function bd324_pliant_cinder_password_form( $output, $post = 0 ) {
 		$post    = get_post( $post );
 		$id      = 'pwbox-' . ( empty( $post->ID ) ? wp_rand() : (int) $post->ID );
-		$wrong   = isset( $_COOKIE[ 'wp-postpass_' . COOKIEHASH ] );
+		// The cookie is shared by every protected post, so it only means a wrong
+		// password when the reader has just come from this one. Core does the same.
+		$wrong   = $post && isset( $_COOKIE[ 'wp-postpass_' . COOKIEHASH ] ) && wp_get_raw_referer() === get_permalink( $post );
 		$message = ( $post && 'page' === $post->post_type )
 			? __( 'This page is password protected. Enter the password to read it.', 'pliant-cinder' )
 			: __( 'This post is password protected. Enter the password to read it.', 'pliant-cinder' );
@@ -306,29 +413,31 @@ add_filter( 'the_password_form', 'bd324_pliant_cinder_password_form', 10, 2 );
 
 if ( ! function_exists( 'bd324_pliant_cinder_read_next_query' ) ) :
 	/**
-	 * Keeps the post being read out of its own "Read next" list.
+	 * Keeps the post being read out of its own "Read next" list. Core passes
+	 * the Post Template block here, not the Query around it, so that is the
+	 * block carrying the class.
 	 *
 	 * @since PliantCinder 0.1.0
 	 *
 	 * @param array    $query Query vars.
-	 * @param WP_Block $block The Query block.
+	 * @param WP_Block $block The Post Template block.
 	 * @return array
 	 */
 	function bd324_pliant_cinder_read_next_query( $query, $block ) {
-		$classes = isset( $block->parsed_block['attrs']['className'] ) ? (string) $block->parsed_block['attrs']['className'] : '';
-		if ( false !== strpos( $classes, 'c-read-next' ) && is_singular( 'post' ) ) {
-			$query['post__not_in'] = array( get_the_ID() );
+		if ( is_singular( 'post' ) && bd324_pliant_cinder_has_class( $block->parsed_block, 'c-read-next' ) ) {
+			$query['post__not_in'] = array_merge( $query['post__not_in'] ?? array(), array( get_queried_object_id() ) );
 		}
 		return $query;
 	}
 endif;
 add_filter( 'query_loop_block_query_vars', 'bd324_pliant_cinder_read_next_query', 10, 2 );
 
-if ( ! function_exists( 'bd324_pliant_cinder_empty_earlier' ) ) :
+if ( ! function_exists( 'bd324_pliant_cinder_empty_band' ) ) :
 	/**
-	 * Drops the front page's Earlier band while the site has too few posts to
-	 * fill it, so a new site never shows a heading with nothing under it. The
-	 * band stays in the template and returns with the fourth post.
+	 * Drops the front page's Earlier band and a post's Read next band while the
+	 * site has too few posts to fill them, so a new site never shows a heading
+	 * with nothing under it. The band stays in the template and returns once
+	 * there is something to list.
 	 *
 	 * @since PliantCinder 0.1.0
 	 *
@@ -336,11 +445,11 @@ if ( ! function_exists( 'bd324_pliant_cinder_empty_earlier' ) ) :
 	 * @param array  $block   The parsed block.
 	 * @return string
 	 */
-	function bd324_pliant_cinder_empty_earlier( $content, $block ) {
-		if ( ! bd324_pliant_cinder_has_class( $block, 'c-earlier' ) ) {
+	function bd324_pliant_cinder_empty_band( $content, $block ) {
+		if ( ! bd324_pliant_cinder_has_class( $block, 'c-earlier' ) && ! bd324_pliant_cinder_has_class( $block, 'c-next' ) ) {
 			return $content;
 		}
 		return false === strpos( $content, 'wp-block-post-template' ) ? '' : $content;
 	}
 endif;
-add_filter( 'render_block_core/group', 'bd324_pliant_cinder_empty_earlier', 10, 2 );
+add_filter( 'render_block_core/group', 'bd324_pliant_cinder_empty_band', 10, 2 );

@@ -1095,7 +1095,7 @@ label,
 .c-page-body > .wp-block-post-content { grid-column: 2; }
 @media (max-width: 47.99rem) { .c-page-body > .wp-block-post-content { grid-column: 1; } }
 .wp-block-post-featured-image { margin: 0; }
-.wp-block-post-featured-image img { display: block; width: 100%; height: auto; }
+.wp-block-post-featured-image:where(:not(.c-thumb)) img { display: block; width: 100%; height: auto; }
 .wp-block-image figcaption,
 .wp-element-caption { font-size: var(--wp--preset--font-size--caption); font-style: italic; line-height: 1.4; margin-top: var(--s3); }
 
