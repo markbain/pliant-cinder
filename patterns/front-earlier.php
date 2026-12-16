@@ -10,9 +10,12 @@
  * @since PliantCinder 0.1.0
  */
 
+// With no posts page there is no fuller list to link to: see inc/links.php.
+$bd324_pliant_cinder_posts_url = bd324_pliant_cinder_posts_url();
+
 ?>
-<!-- wp:group {"align":"full","className":"c-band s-ink","backgroundColor":"ink","textColor":"stock-2","layout":{"type":"constrained"}} -->
-<div class="wp-block-group alignfull c-band s-ink has-stock-2-color has-ink-background-color has-text-color has-background">
+<!-- wp:group {"align":"full","className":"c-band s-ink c-earlier","backgroundColor":"ink","textColor":"stock-2","layout":{"type":"constrained"}} -->
+<div class="wp-block-group alignfull c-band s-ink c-earlier has-stock-2-color has-ink-background-color has-text-color has-background">
 	<!-- wp:group {"align":"wide","className":"c-index","layout":{"type":"default"}} -->
 	<div class="wp-block-group alignwide c-index">
 		<!-- wp:group {"className":"c-index__label","layout":{"type":"default"}} -->
@@ -25,9 +28,11 @@
 			<p class="c-label"><?php esc_html_e( 'Earlier', 'pliant-cinder' ); ?></p>
 			<!-- /wp:paragraph -->
 
+			<?php if ( $bd324_pliant_cinder_posts_url ) : ?>
 			<!-- wp:paragraph {"className":"c-arrow"} -->
-			<p class="c-arrow"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Archive', 'pliant-cinder' ); ?></a></p>
+			<p class="c-arrow"><a href="<?php echo esc_url( $bd324_pliant_cinder_posts_url ); ?>"><?php esc_html_e( 'Archive', 'pliant-cinder' ); ?></a></p>
 			<!-- /wp:paragraph -->
+			<?php endif; ?>
 		</div>
 		<!-- /wp:group -->
 

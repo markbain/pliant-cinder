@@ -479,6 +479,9 @@ label,
   color: var(--stock-2);
   counter-reset: sub;
 }
+/* Under one of the last two items the panel would run past the window's right edge,
+   so it hangs from the item's right side instead. */
+.c-nav .has-child:nth-last-child(-n+2) > .wp-block-navigation__submenu-container { left: auto; right: 0; }
 /* A hover bridge across the margin-top gap, so the pointer can travel from the item to the
    panel without leaving the item's :hover. */
 .c-nav .wp-block-navigation__submenu-container::after { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: calc(var(--s3) + 1px); }
@@ -632,6 +635,9 @@ label,
 
 /* --- Footer ----------------------------------------------------------------- */
 .c-footer { overflow: hidden; }
+/* A loud band straight above the footer, as when the front page has no Earlier
+   band: a rule keeps the two apart. */
+.c-main > .s-loud:last-child { border-bottom: 1px solid var(--on-loud); }
 .c-footer__top { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 1fr); gap: var(--s7) var(--s6); align-items: start; }
 .c-footer__top > * { margin-block: 0; min-width: 0; }
 .c-footer__statement { margin: 0; max-width: 18ch; }

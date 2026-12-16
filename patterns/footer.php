@@ -11,6 +11,11 @@
  * @since PliantCinder 0.1.0
  */
 
+// Links to pages the site may not have: see inc/links.php.
+$bd324_pliant_cinder_posts_url = bd324_pliant_cinder_posts_url();
+$bd324_pliant_cinder_notes_url = bd324_pliant_cinder_page_url( 'notes' );
+$bd324_pliant_cinder_about_url = bd324_pliant_cinder_page_url( 'about' );
+
 ?>
 <!-- wp:group {"tagName":"footer","align":"full","className":"c-band s-loud c-footer","backgroundColor":"loud","textColor":"on-loud","layout":{"type":"constrained"}} -->
 <footer class="wp-block-group alignfull c-band s-loud c-footer has-on-loud-color has-loud-background-color has-text-color has-background">
@@ -23,9 +28,13 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:navigation {"ariaLabel":"<?php esc_attr_e( 'Footer', 'pliant-cinder' ); ?>","overlayMenu":"never","className":"c-nav-footer","layout":{"type":"flex","orientation":"vertical"}} -->
-				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Journal', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/journal/' ) ); ?>","kind":"custom"} /-->
-				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Notes', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/notes/' ) ); ?>","kind":"custom"} /-->
-				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/about/' ) ); ?>","kind":"custom"} /-->
+				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Journal', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( $bd324_pliant_cinder_posts_url ? $bd324_pliant_cinder_posts_url : home_url( '/' ) ); ?>","kind":"custom"} /-->
+				<?php if ( $bd324_pliant_cinder_notes_url ) : ?>
+				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Notes', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( $bd324_pliant_cinder_notes_url ); ?>","kind":"custom"} /-->
+				<?php endif; ?>
+				<?php if ( $bd324_pliant_cinder_about_url ) : ?>
+				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'About', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( $bd324_pliant_cinder_about_url ); ?>","kind":"custom"} /-->
+				<?php endif; ?>
 				<!-- wp:navigation-link {"label":"<?php esc_attr_e( 'Search', 'pliant-cinder' ); ?>","url":"<?php echo esc_url( home_url( '/?s=' ) ); ?>","kind":"custom"} /-->
 			<!-- /wp:navigation -->
 		</div>

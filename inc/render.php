@@ -3,7 +3,8 @@
  * Render filters for what blocks cannot express on their own: the typographic
  * tile for a post with no featured image, the numbering offset on page two of a
  * listing, the visible labels on the phone menu, category counts in the
- * dropdown, the hidden footer wordmark and the password gate.
+ * dropdown, the hidden footer wordmark, the front page's empty Earlier band and
+ * the password gate.
  *
  * Each one acts only on a block that carries its role class, so editors' other
  * blocks are untouched.
@@ -322,3 +323,24 @@ if ( ! function_exists( 'bd324_pliant_cinder_read_next_query' ) ) :
 	}
 endif;
 add_filter( 'query_loop_block_query_vars', 'bd324_pliant_cinder_read_next_query', 10, 2 );
+
+if ( ! function_exists( 'bd324_pliant_cinder_empty_earlier' ) ) :
+	/**
+	 * Drops the front page's Earlier band while the site has too few posts to
+	 * fill it, so a new site never shows a heading with nothing under it. The
+	 * band stays in the template and returns with the fourth post.
+	 *
+	 * @since PliantCinder 0.1.0
+	 *
+	 * @param string $content The rendered block.
+	 * @param array  $block   The parsed block.
+	 * @return string
+	 */
+	function bd324_pliant_cinder_empty_earlier( $content, $block ) {
+		if ( ! bd324_pliant_cinder_has_class( $block, 'c-earlier' ) ) {
+			return $content;
+		}
+		return false === strpos( $content, 'wp-block-post-template' ) ? '' : $content;
+	}
+endif;
+add_filter( 'render_block_core/group', 'bd324_pliant_cinder_empty_earlier', 10, 2 );

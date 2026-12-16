@@ -26,7 +26,7 @@
 			<!-- /wp:paragraph -->
 
 			<!-- wp:paragraph {"className":"c-arrow"} -->
-			<p class="c-arrow"><a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'All posts', 'pliant-cinder' ); ?></a></p>
+			<p class="c-arrow"><a href="<?php echo esc_url( bd324_pliant_cinder_posts_url() ? bd324_pliant_cinder_posts_url() : home_url( '/' ) ); ?>"><?php esc_html_e( 'All posts', 'pliant-cinder' ); ?></a></p>
 			<!-- /wp:paragraph -->
 		</div>
 		<!-- /wp:group -->

@@ -217,4 +217,5 @@ endif;
 add_filter( 'render_block_core/query-title', 'bd324_pliant_cinder_blog_home_title', 10, 2 );
 
 require get_parent_theme_file_path( 'inc/block-styles.php' );
+require get_parent_theme_file_path( 'inc/links.php' );
 require get_parent_theme_file_path( 'inc/render.php' );
